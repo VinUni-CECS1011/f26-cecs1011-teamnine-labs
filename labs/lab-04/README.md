@@ -1,58 +1,70 @@
 # Lab 4 – CONNECT: Architecture Showcase
 
-- Team name:
-- Members' GitHub usernames:
-- Project name and selected challenge:
+- Team name: Team 9
+- Members' GitHub usernames: caocchinh, DUCDUCDUC38, bfhvn, phamvuminh080908
+- Project name and selected challenge: Smart Fridge Freshness Monitor — Vietnam Grand Challenge 6
 - Project specification link:
 
 ## Before the lab: one block per member
 
 Each member completes one row using their own GitHub account.
 
-| GitHub username | Block I am responsible for | What it receives and what it sends | One way it could fail |
-| --------------- | -------------------------- | ---------------------------------- | --------------------- |
-|      DUCDUCDUC38           |        Microcontroller unit,power                    |         receive data from sensor, sends power and data to   dashboard                         |         low temperature inside fridge              |
+| GitHub username | Block I am responsible for                                                                                      | What it receives and what it sends                                                                                                                                                                                                    | One way it could fail                                                                                                                                          |
+| --------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DUCDUCDUC38     | Microcontroller unit,power                                                                                      | receive data from sensor, sends power and data to dashboard                                                                                                                                                                           | low temperature inside fridge                                                                                                                                  |
+| caocchinh       | Software & Dashboard Block (Mobile App, Backend API & Auth, NeonDB/Drizzle Database, Cloudflare R2 Photo Storage) | Receives user auth, QR device ID, fruit photos/metadata, and friend-sharing invites from users, plus freshness predictions and live sensor summaries from the AI & Data Block (`bfhvn`); stores account/device/fruit/share records in NeonDB (with photo URLs in R2), sends prediction requests (`device_id` + fruit metadata) to the AI Block, and delivers dashboard status and spoilage alerts to users and invited friends. | AI Backend prediction timeout/downtime or lost internet leaves fruit freshness outdated, or an expired/unverified auth or invite token blocks or leaks fridge access. |
 
 ## 1. Architecture
 
 Requirement (with a value, a unit and a condition):
 
-![Block diagram](dlabs/lab-04/diagram.svg)
+![Smart Fridge Freshness Monitor block diagram](diagram.svg)
 
-| ID  | From → to | Type (analog, digital, control or power) | What passes | Agreed by (two usernames) |
-| --- | --------- | ---------------------------------------- | ----------- | ------------------------- |
-|  C1   |     sensor -> MCU      |       analog                                   |    sensor raw data         |    PVM, PTD                       |
-|     |           |                                          |             |                           |
-|     |           |                                          |             |                           |
+_Figure 1. End-to-end block diagram of Team 9's Smart Fridge Freshness Monitor. Solid arrows carry signals or data (double-headed arrows indicate request and response), dashed arrows carry power (`C12`), and dashed boxes mark the PETG enclosure and the AI and Software subsystems._
+
+| ID  | From → to                               | Type (analog, digital, control or power) | What passes                                                                                                                    | Agreed by (two usernames) |
+| --- | --------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
+| C1  | sensor -> MCU                           | analog                                   | sensor raw data                                                                                                                | PVM, PTD                  |
+| C5  | Sensor Data & API ↔ Backend API & Auth  | Digital                                  | Backend sends `{device_id, fruits[], image_url}`; AI & Data Block returns per-fruit freshness status, days left, and live sensor summary. | caocchinh, bfhvn          |
+| C6  | Backend API & Auth ↔ Database           | Digital                                  | Drizzle ORM SQL queries for user accounts, QR-paired devices, fruit metadata + photo URLs, friend invites, and cached statuses. | caocchinh, bfhvn          |
+| C7  | Backend API & Auth ↔ Mobile App         | Digital                                  | Authenticated HTTPS/JSON carrying login sessions, QR pairing, fruit entries, friend-invite permissions, and dashboard payloads. | caocchinh, bfhvn          |
+| C8  | Mobile App ↔ Photo Storage              | Digital                                  | Direct fruit photo upload via presigned URL and image fetch from Cloudflare R2.                                                | caocchinh, bfhvn          |
+| C9  | PETG Enclosure (QR Tag) → Mobile App    | Digital                                  | Optical QR scan reading the fridge monitor's unique `device_id` pairing token.                                                 | caocchinh, DUCDUCDUC38    |
+| C10 | Mobile App ↔ Primary User               | Digital                                  | User login, fruit camera capture and form inputs; dashboard freshness states and spoilage push alerts.                         | caocchinh, DUCDUCDUC38    |
+| C11 | Mobile App ↔ Friends / Family           | Digital                                  | Send/accept/request fridge-sharing invitations and read-only view of shared fridge freshness status.                           | caocchinh, bfhvn          |
 
 ## 2. Failures and test plan
 
-| Connection | Failure or mismatch | What the system should do | How we will test it | Expected result |
-| ---------- | ------------------- | ------------------------- | ------------------- | --------------- |
-| Sensor → ESP32 | Temperature or humidity sensor disconnected | Detect missing readings and notify the user | Disconnect the sensor while the system is running | System identifies missing sensor data and avoids unreliable predictions |
-| Sensor → ESP32 | Incorrect or abnormal sensor readings | Detect readings outside the valid operating range | Simulate unusually high or low temperature and humidity | Abnormal readings are detected and flagged |
-| ESP32 → Data (Wi-Fi) | Wi-Fi connection lost | Attempt to reconnect and retain available data until connection is restored | Disconnect Wi-Fi while the system is running | System reconnects and sends the latest available data |
-| User → Detection model | Blurry or unclear fruit image | Ask the user to upload a clearer image | Upload blurry or poorly lit fruit images | System identifies unsuitable images and requests another |
-| User → Data | Missing or incorrect fruit information | Request the user to complete required information | Leave required fields empty or enter invalid values | System prevents incomplete information from being processed |
-| Detection model + Sensor → Data | AI receives incomplete or inconsistent inputs | Flag missing inputs and avoid generating unreliable predictions | Test with missing image, sensor data, or user information | System identifies incomplete inputs and handles them appropriately |
-| Data → Dashboard | Prediction fails or is not updated | Display an error or the last valid prediction | Interrupt the prediction process or prevent data transmission | Dashboard indicates that the prediction is unavailable or outdated |
-| Dashboard → User's phone | Dashboard cannot update the app | Retry communication and notify the user when data is unavailable | Disconnect the phone from the internet or interrupt dashboard communication | App indicates connection problems and updates when communication resumes |
-| Power → System / Local alarm | Power supply failure or buzzer malfunction | Detect the failure where possible and indicate that the system is unavailable | Interrupt power or test the buzzer independently | System failure is identified; buzzer operates when its configured alert condition is met |
-
+| Connection                                  | Failure or mismatch                                              | What the system should do                                                                                        | How we will test it                                                                                   | Expected result                                                                                    |
+| ------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Sensor → ESP32                              | Temperature or humidity sensor disconnected                      | Detect missing readings and notify the user                                                                      | Disconnect the sensor while the system is running                                                     | System identifies missing sensor data and avoids unreliable predictions                            |
+| Sensor → ESP32                              | Incorrect or abnormal sensor readings                            | Detect readings outside the valid operating range                                                                | Simulate unusually high or low temperature and humidity                                               | Abnormal readings are detected and flagged                                                         |
+| ESP32 → Data (Wi-Fi)                        | Wi-Fi connection lost                                            | Attempt to reconnect and retain available data until connection is restored                                      | Disconnect Wi-Fi while the system is running                                                          | System reconnects and sends the latest available data                                              |
+| User → Detection model                      | Blurry or unclear fruit image                                    | Ask the user to upload a clearer image                                                                           | Upload blurry or poorly lit fruit images                                                              | System identifies unsuitable images and requests another                                           |
+| User → Data                                 | Missing or incorrect fruit information                           | Request the user to complete required information                                                                | Leave required fields empty or enter invalid values                                                   | System prevents incomplete information from being processed                                        |
+| Detection model + Sensor → Data             | AI receives incomplete or inconsistent inputs                    | Flag missing inputs and avoid generating unreliable predictions                                                  | Test with missing image, sensor data, or user information                                             | System identifies incomplete inputs and handles them appropriately                                 |
+| C5 (Sensor Data & API ↔ Backend API & Auth) | Prediction fails, times out, or is not updated                   | Fall back to the last cached prediction in NeonDB marked with an "outdated/stale" timestamp badge                | Stop or delay the AI prediction endpoint while requesting the dashboard                               | Dashboard shows last valid freshness status clearly marked as stale instead of crashing            |
+| C7 / C10 (Backend ↔ Mobile App ↔ User)      | Phone loses internet or auth session expires                     | Retry network requests with backoff, show an offline banner, and prompt re-login on `401 Unauthorized`           | Disable phone connectivity or revoke the active auth token in NeonDB                                  | App displays offline/re-auth prompt and refreshes dashboard state once connection/session resumes  |
+| C8 (Mobile App ↔ Photo Storage)             | Fruit photo upload fails or exceeds size limit                   | Compress image client-side, retry upload, and avoid saving a broken `image_url` to NeonDB                        | Simulate an R2 upload timeout or submit an oversized photo during add-fruit flow                      | Failed upload is retried or cancelled cleanly without creating an orphaned fruit record in NeonDB  |
+| C9 (PETG Enclosure QR Tag → Mobile App)     | QR code is damaged, invalid, or already bound to another account | Reject invalid or duplicate device binding and show manual `device_id` fallback or ownership-conflict message    | Scan a malformed QR code and a `device_id` already paired to another test account                     | App blocks unauthorized pairing and displays clear recovery guidance                               |
+| C11 (Mobile App ↔ Friends / Family)         | Unaccepted or revoked invite attempts to view a friend's fridge  | Backend checks `status = accepted` in NeonDB `fridge_shares` before calling AI Backend and returns `403` otherwise | Request a friend's fridge dashboard endpoint using a pending or revoked invitation token              | Backend returns `403 Forbidden` and hides the friend's fridge status                               |
+| Power → System / Local alarm                | Power supply failure or buzzer malfunction                       | Detect the failure where possible and indicate that the system is unavailable                                    | Interrupt power or test the buzzer independently                                                      | System failure is identified; buzzer operates when its configured alert condition is met           |
 
 ## 3. Progress and next steps
 
-- Project progress since the last project progress report:
-- Current difficulty:
-- Next task and responsible member:
-- Parts or materials needed:
+- Project progress since the last project progress report: Completed the Lab 2 PETG sensor holder CAD/STL, verified sensor-controller-output logic in Lab 3, and finalized the end-to-end Software & Dashboard architecture (`caocchinh`: React Native Expo + React Native Reusables, Next.js/Hono Backend API & Auth, NeonDB + Drizzle ORM, Cloudflare R2).
+- Current difficulty: Aligning the JSON API contract between the AI & Data Block (`bfhvn`) and Backend API (`caocchinh`) for `{device_id, fruits[], image_url}` prediction requests, and finalizing physical Wi-Fi sensor testing inside the fridge.
+- Next task and responsible member: `caocchinh` — scaffold the Expo React Native app (auth, QR monitor scanner, camera add-fruit form, dashboard, friend invites) and Drizzle/NeonDB schema (`users`, `devices`, `fruits`, `fridge_shares`).
+- Parts or materials needed: Physical monitor QR sticker/label paired to a unique `device_id` (plus hardware sensors, Wi-Fi MCU, and power supply managed by hardware team).
 
 ## Contributions
 
 | GitHub username | Contribution | One decision I can explain |
 | --------------- | ------------ | -------------------------- |
-|                 |              |                            |
+| caocchinh       | Designed the Software & Dashboard Block architecture (React Native Expo Mobile App, Next.js/Hono Backend API & Auth, NeonDB + Drizzle ORM database, Cloudflare R2 photo storage), created the integrated end-to-end SVG diagram (`diagram.svg`), and documented software connections, failure modes, and tests (`C5–C11`). | Routing all mobile traffic through Backend API & Auth (`C7 → C5`) with a single Controller → AI Wi-Fi stream (`C3`) keeps auth, QR device pairing, and friend-sharing permissions centralized and lets NeonDB serve cached stale-marked predictions if the AI service times out. |
 
 ## Sources and AI use
 
-List your sources. If you used AI, name the tool, give the main prompts, and explain how you used and checked the output. Otherwise, write “No AI used.”
+- **Sources:** Supplied Lab 4 handout (`guides.html` / course website), Team 9 Lab 2 and Lab 3 reports, and official documentation for Expo, React Native Reusables, Drizzle ORM, and NeonDB.
+- **AI use (`caocchinh`):** Used Gemini Neon to generate and refine the hand-coded SVG block diagram (`diagram.svg`) in the Lab 4 handout style, identify discontinuities in our initial draft (such as duplicate user nodes and split Wi-Fi paths), and organize `caocchinh`'s report entries in `README.md`.
+- **Verification and corrections:** Checked the rendered SVG visually and caught/fixed a missing owner (`DUCDUCDUC38` on the PETG Enclosure & QR Tag), text-to-line overlap on the enclosure label, and a broken relative image path (`labs/lab-04/diagram.svg` → `diagram.svg`). All block ownership, flows, and library choices were reviewed against the team's actual project plan.
