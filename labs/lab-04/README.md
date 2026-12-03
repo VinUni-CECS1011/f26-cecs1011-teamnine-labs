@@ -63,6 +63,7 @@ _Figure 1. End-to-end block diagram of Team 9's Smart Fridge Freshness Monitor. 
 | GitHub username | Contribution | One decision I can explain |
 | --------------- | ------------ | -------------------------- |
 | caocchinh       | Designed the Software & Dashboard Block architecture (React Native Expo Mobile App, Next.js/Hono Backend API & Auth, NeonDB + Drizzle ORM database, Cloudflare R2 photo storage), created the integrated end-to-end SVG diagram (`diagram.svg`), and documented software connections, failure modes, and tests (`C5–C11`). | Routing all mobile traffic through Backend API & Auth (`C7 → C5`) with a single Controller → AI Wi-Fi stream (`C3`) keeps auth, QR device pairing, and friend-sharing permissions centralized and lets NeonDB serve cached stale-marked predictions if the AI service times out. |
+| phamvuminh080908 | Designed the environmental sensing and local alert components, including temperature, humidity, moisture and gas sensors, as well as the buzzer/LED alarm. Also contributed to the PETG enclosure and QR tag design. | I can explain why multiple environmental sensors are needed to monitor fruit storage conditions and how the ESP32 uses sensor readings to trigger a local buzzer or LED alert when abnormal conditions are detected. |
 
 ## Sources and AI use
 
