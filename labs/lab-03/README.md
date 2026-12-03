@@ -1,4 +1,4 @@
-<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/369dda34-1de5-48cc-b93b-87d88ca1a6b6" /># Lab 3 – THINK + ACT: Sense → Process → Act
+# Lab 3 – THINK + ACT: Sense → Process → Act
 
 - **Team name:** Team 9
 - **Prototype or display label:** Automatic Window Shade (`Team 9`)
