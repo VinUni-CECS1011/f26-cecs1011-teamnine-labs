@@ -11,17 +11,17 @@ Each member completes one row using their own GitHub account.
 
 | GitHub username | Block I am responsible for | What it receives and what it sends | One way it could fail |
 | --------------- | -------------------------- | ---------------------------------- | --------------------- |
-|                 |                            |                                    |                       |
+|      DUCDUCDUC38           |        Microcontroller unit,power                    |         receive data from sensor, sends power and data to   dashboard                         |         low temperature inside fridge              |
 
 ## 1. Architecture
 
 Requirement (with a value, a unit and a condition):
 
-Upload your diagram image beside this file, then **insert it here** with a line such as `![Block diagram](diagram.png)`. Use your actual filename and paste the line without the backticks.
+![Block diagram](dlabs/lab-04/diagram.svg)
 
 | ID  | From → to | Type (analog, digital, control or power) | What passes | Agreed by (two usernames) |
 | --- | --------- | ---------------------------------------- | ----------- | ------------------------- |
-|     |           |                                          |             |                           |
+|  C1   |     sensor -> MCU      |       analog                                   |    sensor raw data         |    PVM, PTD                       |
 |     |           |                                          |             |                           |
 |     |           |                                          |             |                           |
 
