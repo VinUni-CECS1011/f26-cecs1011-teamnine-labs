@@ -29,9 +29,16 @@ Upload your diagram image beside this file, then **insert it here** with a line 
 
 | Connection | Failure or mismatch | What the system should do | How we will test it | Expected result |
 | ---------- | ------------------- | ------------------------- | ------------------- | --------------- |
-|            |                     |                           |                     |                 |
-|            |                     |                           |                     |                 |
-|            |                     |                           |                     |                 |
+| Sensor → ESP32 | Temperature or humidity sensor disconnected | Detect missing readings and notify the user | Disconnect the sensor while the system is running | System identifies missing sensor data and avoids unreliable predictions |
+| Sensor → ESP32 | Incorrect or abnormal sensor readings | Detect readings outside the valid operating range | Simulate unusually high or low temperature and humidity | Abnormal readings are detected and flagged |
+| ESP32 → Data (Wi-Fi) | Wi-Fi connection lost | Attempt to reconnect and retain available data until connection is restored | Disconnect Wi-Fi while the system is running | System reconnects and sends the latest available data |
+| User → Detection model | Blurry or unclear fruit image | Ask the user to upload a clearer image | Upload blurry or poorly lit fruit images | System identifies unsuitable images and requests another |
+| User → Data | Missing or incorrect fruit information | Request the user to complete required information | Leave required fields empty or enter invalid values | System prevents incomplete information from being processed |
+| Detection model + Sensor → Data | AI receives incomplete or inconsistent inputs | Flag missing inputs and avoid generating unreliable predictions | Test with missing image, sensor data, or user information | System identifies incomplete inputs and handles them appropriately |
+| Data → Dashboard | Prediction fails or is not updated | Display an error or the last valid prediction | Interrupt the prediction process or prevent data transmission | Dashboard indicates that the prediction is unavailable or outdated |
+| Dashboard → User's phone | Dashboard cannot update the app | Retry communication and notify the user when data is unavailable | Disconnect the phone from the internet or interrupt dashboard communication | App indicates connection problems and updates when communication resumes |
+| Power → System / Local alarm | Power supply failure or buzzer malfunction | Detect the failure where possible and indicate that the system is unavailable | Interrupt power or test the buzzer independently | System failure is identified; buzzer operates when its configured alert condition is met |
+
 
 ## 3. Progress and next steps
 
