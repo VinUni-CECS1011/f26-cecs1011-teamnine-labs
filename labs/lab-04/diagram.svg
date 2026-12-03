@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" width="1240" height="760" role="img" aria-labelledby="sys-title sys-desc">
   <title id="sys-title">End-to-End System Architecture — Smart Fridge Freshness Monitor (Team 9)</title>
-  <desc id="sys-desc">Full system block diagram for Team 9's Smart Fridge Freshness Monitor. Power (DUCDUCDUC38) supplies Sensors (phamvuminh080908), Controller (DUCDUCDUC38), and Local Alarm (phamvuminh080908) inside the PETG Enclosure via dashed power connection C12. Sensors send analog and digital readings to Controller (C1), which drives Local Alarm (C2) and streams Wi-Fi telemetry to the AI and Data Block (bfhvn) via C3. Inside the AI and Data Block, Sensor Data and API exchanges features and predictions with the Detection and ML Model (C4). Inside the Software and Dashboard Block (caocchinh), Backend API and Auth communicates with Sensor Data and API (C5), stores accounts, paired devices, fruits, and invitations in NeonDB via Drizzle ORM (C6), and serves the React Native Expo Mobile App (C7). The Mobile App uploads and fetches fruit photos in Cloudflare R2 Photo Storage (C8), scans the QR monitor tag on the PETG Enclosure (C9), interacts with the Primary User (C10), and handles shared fridge invitations with Friends and Family (C11).</desc>
+  <desc id="sys-desc">Full system block diagram for Team 9's Smart Fridge Freshness Monitor. Power (DUCDUCDUC38) supplies Sensors (phamvuminh080908), Controller (DUCDUCDUC38), and Local Alarm (phamvuminh080908) inside the PETG Enclosure (DUCDUCDUC38, phamvuminh080908) via dashed power connection C12. Sensors send analog and digital readings to Controller (C1), which drives Local Alarm (C2) and streams Wi-Fi telemetry to the AI and Data Block (bfhvn) via C3. Inside the AI and Data Block, Sensor Data and API exchanges features and predictions with the Detection and ML Model (C4). Inside the Software and Dashboard Block (caocchinh), Backend API and Auth communicates with Sensor Data and API (C5), stores accounts, paired devices, fruits, and invitations in NeonDB via Drizzle ORM (C6), and serves the React Native Expo Mobile App (C7). The Mobile App uploads and fetches fruit photos in Cloudflare R2 Photo Storage (C8), scans the QR monitor tag on the PETG Enclosure (C9), interacts with the Primary User (C10), and handles shared fridge invitations with Friends and Family (C11).</desc>
   <defs>
     <style>
       .bg { fill: #0d1117; }
@@ -32,8 +32,9 @@
   <!-- ==================== TIER 1: HARDWARE (IN-FRIDGE MONITOR) ==================== -->
 
   <!-- Dashed Box 1: PETG Enclosure -->
-  <rect class="l4-group" x="120" y="115" width="780" height="159" />
-  <text class="l4-start l4-group-label" x="136" y="261">PETG Enclosure · QR Tag (phamvuminh080908)</text>
+  <rect class="l4-group" x="120" y="115" width="780" height="165" />
+  <text class="l4-start l4-group-label" x="136" y="252">PETG Enclosure · QR Tag</text>
+  <text class="l4-start l4-sub" x="136" y="269">DUCDUCDUC38, phamvuminh080908</text>
 
   <!-- Power -->
   <rect class="l4-box" x="445" y="18" width="180" height="58" />
@@ -84,7 +85,7 @@
   <rect class="l4-box" x="375" y="385" width="195" height="84" />
   <text class="l4-name" x="472.5" y="411">Backend API &amp; Auth</text>
   <text class="l4-owner" x="472.5" y="431">caocchinh · Next.js/Hono</text>
-  <text class="l4-sub" x="472.5" y="450">Auth · QR Pair · Invites · Gateway</text>
+  <text class="l4-sub" x="472.5" y="450">Auth · QR · Invites · Gateway</text>
 
   <!-- Database (caocchinh) -->
   <rect class="l4-box" x="375" y="572" width="195" height="84" />
@@ -128,8 +129,8 @@
   <text class="l4-label" x="675" y="178">C2: control</text>
 
   <!-- C3: Controller -> Sensor Data & API (single Wi-Fi telemetry path) -->
-  <path class="l4-line" d="M535 228 V312 H140 V385" marker-end="url(#l4-arrow)" />
-  <text class="l4-label" x="335" y="301">C3: digital (Wi-Fi telemetry stream)</text>
+  <path class="l4-line" d="M535 228 V318 H140 V385" marker-end="url(#l4-arrow)" />
+  <text class="l4-label" x="335" y="307">C3: digital (Wi-Fi telemetry stream)</text>
 
   <!-- C4: Sensor Data & API <-> Detection & ML Model -->
   <path class="l4-line" d="M140 469 V572" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
@@ -157,9 +158,9 @@
   <text class="l4-label-sub l4-end" x="785" y="533">(fruit photos)</text>
 
   <!-- C9: PETG Enclosure QR Tag -> Mobile App -->
-  <path class="l4-line" d="M797.5 274 V385" marker-end="url(#l4-arrow)" />
-  <text class="l4-label l4-start" x="810" y="317">C9: digital</text>
-  <text class="l4-label-sub l4-start" x="810" y="334">(QR sticker scan)</text>
+  <path class="l4-line" d="M797.5 280 V385" marker-end="url(#l4-arrow)" />
+  <text class="l4-label l4-start" x="810" y="322">C9: digital</text>
+  <text class="l4-label-sub l4-start" x="810" y="339">(QR sticker scan)</text>
 
   <!-- C10: Mobile App <-> Primary User -->
   <path class="l4-line" d="M895 412 H1045" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
