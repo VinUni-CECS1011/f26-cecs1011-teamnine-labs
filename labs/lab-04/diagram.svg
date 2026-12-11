@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" width="1240" height="760" role="img" aria-labelledby="sys-title sys-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 785" width="1240" height="785" role="img" aria-labelledby="sys-title sys-desc">
   <title id="sys-title">End-to-End System Architecture — Smart Fridge Freshness Monitor (Team 9)</title>
-  <desc id="sys-desc">Full system block diagram for Team 9's Smart Fridge Freshness Monitor. Power (DUCDUCDUC38) supplies Sensors (phamvuminh080908), Controller (DUCDUCDUC38), and Local Alarm (phamvuminh080908) inside the PETG Enclosure (DUCDUCDUC38, phamvuminh080908) via dashed power connection C12. Sensors send analog and digital readings to Controller (C1), which drives Local Alarm (C2) and streams Wi-Fi telemetry to the AI and Data Block (bfhvn) via C3. Inside the AI and Data Block, Sensor Data and API exchanges features and predictions with the Detection and ML Model (C4). Inside the Software and Dashboard Block (caocchinh), Backend API and Auth communicates with Sensor Data and API (C5), stores accounts, paired devices, fruits, and invitations in NeonDB via Drizzle ORM (C6), and serves the React Native Expo Mobile App (C7). The Mobile App uploads and fetches fruit photos in Cloudflare R2 Photo Storage (C8), scans the QR monitor tag on the PETG Enclosure (C9), interacts with the Primary User (C10), and handles shared fridge invitations with Friends and Family (C11).</desc>
+  <desc id="sys-desc">Full system block diagram for Team 9's Smart Fridge Freshness Monitor. Power (DUCDUCDUC38) supplies Sensors (phamvuminh080908), Controller (DUCDUCDUC38), and Local Alarm (phamvuminh080908) inside the PETG Enclosure (DUCDUCDUC38, phamvuminh080908) via dashed power connection C12. Sensors send analog and digital readings to Controller (C1), which drives Local Alarm (C2) and continuously streams Wi-Fi telemetry to the AI and Data Block (bfhvn) via C3. Inside the AI and Data Block, Sensor Data and API exchanges photo assessments and continuous per-fruit spoilage predictions with the Detection and ML Model (C4). Inside the Software and Dashboard Block (caocchinh), Backend API and Auth registers each new fruit photo and pulls the latest tracked status of all fruits from Sensor Data and API (C5), stores user accounts, per-fruit tracking records, and friend invitations in NeonDB via Drizzle ORM (C6), and serves the React Native Expo Mobile App (C7). The Mobile App uploads and displays fruit photos via Cloudflare R2 Photo Storage (C8), receives proactive ripening and spoilage push notifications from the AI Backend (C9), takes photo-only fruit input and displays dashboard status to the Primary User (C10), and supports shared fridge invitations with Friends and Family (C11).</desc>
   <defs>
     <marker id="l4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
       <path fill="#f0f6fc" d="M0 0L10 5L0 10z" />
@@ -8,14 +8,14 @@
   </defs>
 
   <!-- Canvas background matching Lab 4 dark theme -->
-  <rect x="0" y="0" width="1240" height="760" fill="#0d1117" />
+  <rect x="0" y="0" width="1240" height="785" fill="#0d1117" />
 
   <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="13" fill="#f0f6fc" text-anchor="middle">
     <!-- ==================== TIER 1: HARDWARE (IN-FRIDGE MONITOR) ==================== -->
 
     <!-- Dashed Box 1: PETG Enclosure -->
     <rect x="120" y="115" width="780" height="165" fill="#151b23" stroke="#b1bac4" stroke-width="1.5" stroke-dasharray="4 4" />
-    <text x="136" y="252" text-anchor="start" font-size="13" font-weight="500" fill="#f0f6fc">PETG Enclosure · QR Tag</text>
+    <text x="136" y="252" text-anchor="start" font-size="13" font-weight="500" fill="#f0f6fc">PETG Enclosure</text>
     <text x="136" y="269" text-anchor="start" font-size="11.5" fill="#b1bac4">DUCDUCDUC38, phamvuminh080908</text>
 
     <!-- Power -->
@@ -44,60 +44,60 @@
     <!-- ==================== TIER 2 & 3: AI, SOFTWARE & USERS ==================== -->
 
     <!-- Dashed Box 2: AI & Data Block (bfhvn) -->
-    <rect x="25" y="355" width="230" height="350" fill="#151b23" stroke="#b1bac4" stroke-width="1.5" stroke-dasharray="4 4" />
-    <text x="40" y="692" text-anchor="start" font-size="13" font-weight="500" fill="#f0f6fc">AI &amp; Data Block (bfhvn)</text>
+    <rect x="25" y="380" width="230" height="350" fill="#151b23" stroke="#b1bac4" stroke-width="1.5" stroke-dasharray="4 4" />
+    <text x="40" y="717" text-anchor="start" font-size="13" font-weight="500" fill="#f0f6fc">AI &amp; Data Block (bfhvn)</text>
 
     <!-- Sensor Data & API (bfhvn) -->
-    <rect x="45" y="385" width="190" height="84" fill="#0d1117" stroke="#f0f6fc" stroke-width="1.5" />
-    <text x="140" y="411" font-size="14.5" font-weight="600">Sensor Data &amp; API</text>
-    <text x="140" y="431">bfhvn</text>
-    <text x="140" y="450" font-size="11.5" fill="#b1bac4">Telemetry store · Predict API</text>
+    <rect x="45" y="410" width="190" height="84" fill="#0d1117" stroke="#f0f6fc" stroke-width="1.5" />
+    <text x="140" y="436" font-size="14.5" font-weight="600">Sensor Data &amp; API</text>
+    <text x="140" y="456">bfhvn</text>
+    <text x="140" y="475" font-size="11.5" fill="#b1bac4">Continuous track · Pull/Push</text>
 
     <!-- Detection & ML Model (bfhvn) -->
-    <rect x="45" y="572" width="190" height="84" fill="#0d1117" stroke="#f0f6fc" stroke-width="1.5" />
-    <text x="140" y="598" font-size="14.5" font-weight="600">Detection &amp; ML Model</text>
-    <text x="140" y="618">bfhvn</text>
-    <text x="140" y="637" font-size="11.5" fill="#b1bac4">Fruit CV · Freshness model</text>
+    <rect x="45" y="597" width="190" height="84" fill="#0d1117" stroke="#f0f6fc" stroke-width="1.5" />
+    <text x="140" y="623" font-size="14.5" font-weight="600">Detection &amp; ML Model</text>
+    <text x="140" y="643">bfhvn</text>
+    <text x="140" y="662" font-size="11.5" fill="#b1bac4">Photo init · Spoilage model</text>
 
     <!-- Dashed Box 3: Software & Dashboard Block (caocchinh) -->
-    <rect x="355" y="355" width="560" height="350" fill="#151b23" stroke="#b1bac4" stroke-width="1.5" stroke-dasharray="4 4" />
-    <text x="372" y="692" text-anchor="start" font-size="13" font-weight="500" fill="#f0f6fc">Software &amp; Dashboard Block (caocchinh)</text>
+    <rect x="355" y="380" width="560" height="350" fill="#151b23" stroke="#b1bac4" stroke-width="1.5" stroke-dasharray="4 4" />
+    <text x="372" y="717" text-anchor="start" font-size="13" font-weight="500" fill="#f0f6fc">Software &amp; Dashboard Block (caocchinh)</text>
 
     <!-- Backend API & Auth (caocchinh) -->
-    <rect x="375" y="385" width="195" height="84" fill="#0d1117" stroke="#f0f6fc" stroke-width="1.5" />
-    <text x="472.5" y="411" font-size="14.5" font-weight="600">Backend API &amp; Auth</text>
-    <text x="472.5" y="431">caocchinh · Next.js/Hono</text>
-    <text x="472.5" y="450" font-size="11.5" fill="#b1bac4">Auth · QR · Invites · Gateway</text>
+    <rect x="375" y="410" width="195" height="84" fill="#0d1117" stroke="#f0f6fc" stroke-width="1.5" />
+    <text x="472.5" y="436" font-size="14.5" font-weight="600">Backend API &amp; Auth</text>
+    <text x="472.5" y="456">caocchinh · Next.js/Hono</text>
+    <text x="472.5" y="475" font-size="11.5" fill="#b1bac4">Auth · Invites · Pull Sync</text>
 
     <!-- Database (caocchinh) -->
-    <rect x="375" y="572" width="195" height="84" fill="#0d1117" stroke="#f0f6fc" stroke-width="1.5" />
-    <text x="472.5" y="598" font-size="14.5" font-weight="600">Database</text>
-    <text x="472.5" y="618">caocchinh · NeonDB</text>
-    <text x="472.5" y="637" font-size="11.5" fill="#b1bac4">Drizzle · Users · Fruits · Shares</text>
+    <rect x="375" y="597" width="195" height="84" fill="#0d1117" stroke="#f0f6fc" stroke-width="1.5" />
+    <text x="472.5" y="623" font-size="14.5" font-weight="600">Database</text>
+    <text x="472.5" y="643">caocchinh · NeonDB</text>
+    <text x="472.5" y="662" font-size="11.5" fill="#b1bac4">Drizzle · Users · Fruits · Shares</text>
 
     <!-- Mobile App / Dashboard (caocchinh) -->
-    <rect x="700" y="385" width="195" height="84" fill="#0d1117" stroke="#f0f6fc" stroke-width="1.5" />
-    <text x="797.5" y="411" font-size="14.5" font-weight="600">Mobile App (Dashboard)</text>
-    <text x="797.5" y="431">caocchinh · React Native</text>
-    <text x="797.5" y="450" font-size="11.5" fill="#b1bac4">Expo · Reusables · Camera/QR</text>
+    <rect x="700" y="410" width="195" height="84" fill="#0d1117" stroke="#f0f6fc" stroke-width="1.5" />
+    <text x="797.5" y="436" font-size="14.5" font-weight="600">Mobile App (Dashboard)</text>
+    <text x="797.5" y="456">caocchinh · React Native</text>
+    <text x="797.5" y="475" font-size="11.5" fill="#b1bac4">Expo · Reusables · Camera</text>
 
     <!-- Photo Storage (caocchinh) -->
-    <rect x="700" y="572" width="195" height="84" fill="#0d1117" stroke="#f0f6fc" stroke-width="1.5" />
-    <text x="797.5" y="598" font-size="14.5" font-weight="600">Photo Storage</text>
-    <text x="797.5" y="618">caocchinh · Cloudflare R2</text>
-    <text x="797.5" y="637" font-size="11.5" fill="#b1bac4">Fruit images (URLs)</text>
+    <rect x="700" y="597" width="195" height="84" fill="#0d1117" stroke="#f0f6fc" stroke-width="1.5" />
+    <text x="797.5" y="623" font-size="14.5" font-weight="600">Photo Storage</text>
+    <text x="797.5" y="643">caocchinh · Cloudflare R2</text>
+    <text x="797.5" y="662" font-size="11.5" fill="#b1bac4">Fruit images (URLs)</text>
 
     <!-- External: Primary User -->
-    <rect x="1045" y="385" width="170" height="84" fill="#0d1117" stroke="#b1bac4" stroke-width="1.5" />
-    <text x="1130" y="411" font-size="14.5" font-weight="600">Primary User</text>
-    <text x="1130" y="431">Owner phone</text>
-    <text x="1130" y="450" font-size="11.5" fill="#b1bac4">Auth · Camera · Alerts</text>
+    <rect x="1045" y="410" width="170" height="84" fill="#0d1117" stroke="#b1bac4" stroke-width="1.5" />
+    <text x="1130" y="436" font-size="14.5" font-weight="600">Primary User</text>
+    <text x="1130" y="456">Owner phone</text>
+    <text x="1130" y="475" font-size="11.5" fill="#b1bac4">Photo input · Alerts · View</text>
 
     <!-- External: Friends / Family -->
-    <rect x="1045" y="572" width="170" height="84" fill="#0d1117" stroke="#b1bac4" stroke-width="1.5" />
-    <text x="1130" y="598" font-size="14.5" font-weight="600">Friends / Family</text>
-    <text x="1130" y="618">Invited users</text>
-    <text x="1130" y="637" font-size="11.5" fill="#b1bac4">Invites · Shared fridge</text>
+    <rect x="1045" y="597" width="170" height="84" fill="#0d1117" stroke="#b1bac4" stroke-width="1.5" />
+    <text x="1130" y="623" font-size="14.5" font-weight="600">Friends / Family</text>
+    <text x="1130" y="643">Invited users</text>
+    <text x="1130" y="662" font-size="11.5" fill="#b1bac4">Invites · Shared fridge</text>
 
     <!-- ==================== CONNECTIONS (C1 - C12) ==================== -->
 
@@ -110,49 +110,48 @@
     <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M625 189 H725" marker-end="url(#l4-arrow)" />
     <text x="675" y="178">C2: control</text>
 
-    <!-- C3: Controller -> Sensor Data & API (single Wi-Fi telemetry path) -->
-    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M535 228 V318 H140 V385" marker-end="url(#l4-arrow)" />
-    <text x="335" y="307">C3: digital (Wi-Fi telemetry stream)</text>
+    <!-- C3: Controller -> Sensor Data & API (continuous Wi-Fi telemetry stream) -->
+    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M535 228 V312 H110 V410" marker-end="url(#l4-arrow)" />
+    <text x="325" y="301">C3: digital (Wi-Fi telemetry stream)</text>
 
     <!-- C4: Sensor Data & API <-> Detection & ML Model -->
-    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M140 469 V572" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
-    <text x="152" y="516" text-anchor="start">C4: digital</text>
-    <text x="152" y="533" text-anchor="start" font-size="11.5" fill="#b1bac4">(ML inference)</text>
+    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M140 494 V597" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
+    <text x="152" y="541" text-anchor="start">C4: digital</text>
+    <text x="152" y="558" text-anchor="start" font-size="11.5" fill="#b1bac4">(photo init &amp; ML)</text>
 
-    <!-- C5: Sensor Data & API <-> Backend API & Auth -->
-    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M235 427 H375" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
-    <text x="305" y="401">C5: digital</text>
-    <text x="305" y="417" font-size="11.5" fill="#b1bac4">(predict API)</text>
+    <!-- C5: Sensor Data & API <-> Backend API & Auth (register fruit & pull latest status) -->
+    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M235 452 H375" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
+    <text x="305" y="426">C5: digital</text>
+    <text x="305" y="442" font-size="11.5" fill="#b1bac4">(sync &amp; pull)</text>
 
     <!-- C6: Backend API & Auth <-> Database -->
-    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M472.5 469 V572" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
-    <text x="484" y="516" text-anchor="start">C6: digital</text>
-    <text x="484" y="533" text-anchor="start" font-size="11.5" fill="#b1bac4">(Drizzle SQL)</text>
+    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M472.5 494 V597" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
+    <text x="484" y="541" text-anchor="start">C6: digital</text>
+    <text x="484" y="558" text-anchor="start" font-size="11.5" fill="#b1bac4">(Drizzle SQL)</text>
 
     <!-- C7: Backend API & Auth <-> Mobile App -->
-    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M570 427 H700" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
-    <text x="635" y="401">C7: digital</text>
-    <text x="635" y="417" font-size="11.5" fill="#b1bac4">(HTTPS / JSON)</text>
+    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M570 452 H700" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
+    <text x="635" y="426">C7: digital</text>
+    <text x="635" y="442" font-size="11.5" fill="#b1bac4">(HTTPS / JSON)</text>
 
     <!-- C8: Mobile App <-> Photo Storage -->
-    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M797.5 469 V572" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
-    <text x="785" y="516" text-anchor="end">C8: digital</text>
-    <text x="785" y="533" text-anchor="end" font-size="11.5" fill="#b1bac4">(fruit photos)</text>
+    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M797.5 494 V597" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
+    <text x="785" y="541" text-anchor="end">C8: digital</text>
+    <text x="785" y="558" text-anchor="end" font-size="11.5" fill="#b1bac4">(photo-only input)</text>
 
-    <!-- C9: PETG Enclosure QR Tag -> Mobile App -->
-    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M797.5 280 V385" marker-end="url(#l4-arrow)" />
-    <text x="810" y="322" text-anchor="start">C9: digital</text>
-    <text x="810" y="339" text-anchor="start" font-size="11.5" fill="#b1bac4">(QR sticker scan)</text>
+    <!-- C9: AI Backend -> Mobile App (proactive ripening & spoilage push alerts) -->
+    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M200 410 V354 H797.5 V410" marker-end="url(#l4-arrow)" />
+    <text x="500" y="343">C9: digital (ripening &amp; spoilage push notification)</text>
 
     <!-- C10: Mobile App <-> Primary User -->
-    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M895 412 H1045" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
-    <text x="980" y="386">C10: digital</text>
-    <text x="980" y="402" font-size="11.5" fill="#b1bac4">(UI / alerts)</text>
+    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M895 437 H1045" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
+    <text x="980" y="411">C10: digital</text>
+    <text x="980" y="427" font-size="11.5" fill="#b1bac4">(photo / UI / alerts)</text>
 
     <!-- C11: Mobile App <-> Friends / Family -->
-    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M895 448 H965 V614 H1045" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
-    <text x="978" y="516" text-anchor="start">C11: digital</text>
-    <text x="978" y="533" text-anchor="start" font-size="11.5" fill="#b1bac4">(invites &amp; view)</text>
+    <path fill="none" stroke="#f0f6fc" stroke-width="1.5" d="M895 473 H965 V639 H1045" marker-start="url(#l4-arrow)" marker-end="url(#l4-arrow)" />
+    <text x="978" y="541" text-anchor="start">C11: digital</text>
+    <text x="978" y="558" text-anchor="start" font-size="11.5" fill="#b1bac4">(invites &amp; view)</text>
 
     <!-- C12: Power -> Sensors, Controller, Local Alarm (dashed power lines) -->
     <path fill="none" stroke="#f0f6fc" stroke-width="1.5" stroke-dasharray="6 4" d="M535 76 V150" marker-end="url(#l4-arrow)" />
@@ -161,6 +160,6 @@
     <path fill="none" stroke="#f0f6fc" stroke-width="1.5" stroke-dasharray="6 4" d="M625 47 H802.5 V150" marker-end="url(#l4-arrow)" />
 
     <!-- Footer Legend -->
-    <text x="620" y="742" font-size="12" fill="#b1bac4">Solid arrows: signals / data (double-headed = request &amp; response) · Dashed arrows: power · Dashed boxes: enclosure &amp; software/AI subsystems</text>
+    <text x="620" y="766" font-size="12" fill="#b1bac4">Solid arrows: signals / data (double-headed = request &amp; response) · Dashed arrows: power · Dashed boxes: enclosure &amp; software/AI subsystems</text>
   </g>
 </svg>
